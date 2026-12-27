@@ -6,6 +6,15 @@
 4. Select **Run Storage Tests**.
 5. Confirm each result shows PASS.
 
-The smoke test creates a temporary test record and sync-queue item in the dedicated `dk-file-store-pro` IndexedDB database, then removes them. It does not touch the legacy localStorage records and does not contact Supabase.
+The browser smoke test covers:
+- IndexedDB database open.
+- Production record write/read.
+- File Blob write/read.
+- Complaint write/read.
+- Sync queue enqueue and pending-job lookup.
+- Record count.
+- Cleanup of temporary test records.
 
-For camera features, use localhost or HTTPS. This test does not require camera permission.
+The test creates temporary entries in the dedicated `dk-file-store-pro` IndexedDB database and removes them afterward. It does not touch the legacy localStorage records and does not contact Supabase.
+
+Run this test in a modern browser using localhost or HTTPS. Camera permission is not required. The test has been expanded in source, but it still needs to be executed in a browser and its PASS results confirmed before this layer is considered verified.
