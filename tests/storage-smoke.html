@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DK File Store Pro — Storage Smoke Test</title>
+  <style>
+    :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101114;color:#f4f4f5}
+    body{max-width:820px;margin:40px auto;padding:0 18px}
+    h1{margin-bottom:6px}.muted{color:#a1a1aa}
+    .panel{background:#1b1c21;border:1px solid #34363d;border-radius:14px;padding:20px;margin:18px 0}
+    button{background:#dc2626;color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
+    li{margin:8px 0}.ok{color:#86efac}.bad{color:#fca5a5}
+    code{color:#fca5a5}
+  </style>
+  <script src="../js/storage.js" defer></script>
+  <script src="./storage-smoke.js" defer></script>
+</head>
+<body>
+  <h1>DK File Store Pro</h1>
+  <p class="muted">Phase 1 · IndexedDB local storage verification</p>
+  <section class="panel">
+    <p>This page checks the new local database foundation only. It does not connect to Supabase or change existing application records.</p>
+    <button id="runTests" type="button">Run Storage Tests</button>
+    <ol id="results" aria-live="polite"></ol>
+  </section>
+</body>
+</html>
