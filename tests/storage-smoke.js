@@ -3,6 +3,7 @@
 
   const button = document.getElementById("runTests");
   const results = document.getElementById("results");
+  let failures = 0;
 
   function report(name, ok, detail) {
     const li = document.createElement("li");
@@ -17,6 +18,7 @@
       report(name, true, detail || "");
       return true;
     } catch (error) {
+      failures += 1;
       report(name, false, error && error.message ? error.message : String(error));
       return false;
     }
@@ -25,6 +27,7 @@
   button.addEventListener("click", async () => {
     button.disabled = true;
     results.replaceChildren();
+    failures = 0;
 
     const suffix = Date.now() + "-" + Math.random().toString(16).slice(2);
     const recordId = "smoke-record-" + suffix;
@@ -116,7 +119,7 @@
       }
 
       button.disabled = false;
-      report("Test run finished", true, "Check all results above; no cloud sync was attempted");
+      report("Test run finished", failures === 0, failures === 0 ? "All checks passed; no cloud sync was attempted" : failures + " check(s) failed; no cloud sync was attempted");
     }
   });
 })();
